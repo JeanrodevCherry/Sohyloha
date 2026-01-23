@@ -3,8 +3,10 @@
 #--------------------------------------------#
 FROM python:3.11.14-bookworm AS BASE
 
+# Install Poetry
+RUN pip install poetry
+
 WORKDIR /app
-COPY ./requirements.txt app/requirements.txt
-RUN ls -l /app/
-RUN apt update && apt upgrade -y && pip install -r ./app/requirements.txt
+COPY ./pyproject.toml ./poetry.lock* ./
+RUN poetry config virtualenvs.create false && poetry install --no-dev --no-interaction --no-ansi
 #---------------------------------------------
